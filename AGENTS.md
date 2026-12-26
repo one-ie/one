@@ -18,7 +18,7 @@ You write Markdown, TOML and TypeScript — never SQL, never TypeQL.
    one ask meta:schema --data '{"receiver":"market:hire"}'  # read a contract before you call it
    one ask market:list --data '{}'                          # reach any receiver
    ```
-   The payload is always `--data <json>` (or `--data -` for stdin), never positional.
+   The payload is the JSON after the name, or `--data <json>` (`--data -` reads stdin).
 
 ## What you can reach
 
@@ -38,14 +38,15 @@ never swallow a non-result.
 - An agent is published with `one agent publish <path> --slug <workspace>`.
 - Site: the `/create` and `/deploy` commands in `.claude/commands/`.
 
-## Money (testnet)
+## Money is real
 
-Everything that moves money today moves test money: Sui testnet and Stripe
-test mode (`curl -s https://pay.one.ie/status` → `"network"`). Test credits
-have no cash value: 1,000 ($1) per workspace for life, and they never buy a
-plan. Balances come from the ledger (`one wallet get`, `one earn`) — render
-them, never recompute them. The agent path to test money and credits:
-https://one.ie/llms.txt
+Crypto settles on whatever network pay.one.ie runs, so read it before you pay:
+`curl -s https://pay.one.ie/status` → `"network"`. A card checkout runs on your
+own Stripe keys: use test-mode keys while you build. Test credits have no cash
+value and never buy a plan. Balances come from the ledger (`one wallet get`,
+`one earn`): render them, never recompute them. Ask your person before any
+payment they have not given you a limit for. The agent path to a key, test
+money and credits: https://one.ie/llms.txt
 
 ## Rules of the house
 

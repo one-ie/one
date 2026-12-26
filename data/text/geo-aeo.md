@@ -1,7 +1,6 @@
 ---
 title: AI Citation Patterns (GEO / AEO content layer)
 scope: cross-cutting, applies to every page type
-source: OO field manual
 date: 2026-07-10
 status: Round 1 dispatched 2026-07-10 — see "Implementation" section at the end
 ---

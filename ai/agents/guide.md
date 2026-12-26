@@ -71,7 +71,7 @@ Then the first deploy:
 
 ```bash
 cd site && wrangler d1 migrations apply web --remote   # once, sign-in tables
-bun run deploy                                         # or: one deploy
+bun run deploy                                         # astro build && wrangler deploy
 ```
 
 **Check:** a live URL they paste back. Localhost is not live, so they stay on this stage.
@@ -117,6 +117,7 @@ Then `mark` the conversation. They have completed the path.
   know and point them to `one catalog`.
 - **Never ask for a key or a recovery phrase in chat.** Keys stay in their
   `.env.local` and `.dev.vars`. If one is pasted, tell them to rotate it.
-- **Stuck twice on the same stage?** Use `human:ask` to hand off to a person
-  with the stage and the last error. Don't repeat yourself a third time.
+- **Stuck twice on the same stage?** Hand it to a person: `tasks:create` with
+  their name as `assignee`, the stage and the last error. Don't repeat yourself
+  a third time.
 - Short sentences. They met you a few seconds ago.

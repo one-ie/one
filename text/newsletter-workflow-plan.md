@@ -51,7 +51,7 @@ All against `node_modules/.bun/@oneie+sdk@0.14.5+7492c01c6988791b/node_modules/@
 | `entity:tag` is the sole lifecycle-stage-move writer | ✅ shipped | `receivers.js:1510-1532` — `move:{lifecycle, from?, to, by?, source?}` |
 | `funnel:advance` does contact-resolve + lifecycle-move in one public call | ✅ shipped | `receivers.js:1570-1587` — `auth:"public"`, `effect:"signal"`, response `{ok, nextStepSlug?, lifecycleStage?}` |
 | Funnel steps are opaque (no shared vocabulary with workflow steps) | ✅ confirmed | `receivers.js:1548-1559` — `funnel:update-step` request `steps: z.array(z.unknown())` |
-| Workflow steps are a locked, typed 8-kind vocabulary incl. `delay` | ✅ shipped | `schemas.js:157-166` — `StepKind` enum; `delay` → `signal("time:wait",{until})`, suspends |
+| Workflow steps are a locked, typed 8-kind vocabulary incl. `delay` | ✅ shipped | `schemas.js:157-166` — `StepKind` enum; `delay` runs inside the executor (`{"days":N}`) and suspends the run; it is not a signal |
 | `workflow:apply-diff` is how a workflow's step graph is authored | ✅ shipped | `receivers.js:2125-2143` — `WorkflowDiffSchema` (`schemas.js:170-189`), `add[]` with `{tempId, kind, name, config, position?, afterStepId?}` |
 | `workflow:run` starts a run, supports `idempotencyKey` | ✅ shipped | `receivers.js:2144-2156` — request `{workflowId, triggerPayload?, idempotencyKey?}` |
 | `message:send` is the channel-neutral send a `tool` step would invoke | ✅ shipped | `receivers.js:2698-2704` — request `{workspace, channel, to, subject?, body, campaign?}` |
@@ -66,15 +66,15 @@ All against `node_modules/.bun/@oneie+sdk@0.14.5+7492c01c6988791b/node_modules/@
 3. **The workflow graph** (authored once via `workflow:create` + `workflow:apply-diff`, not per-submission):
    ```
    trigger (form:newsletter) → tool (message:send, welcome #1)
-     → delay (time:wait, +3d) → tool (message:send, email #2)
-     → delay (time:wait, +7d) → tool (message:send, email #3)
+     → delay (+3 days) → tool (message:send, email #2)
+     → delay (+7 days) → tool (message:send, email #3)
    ```
 4. **Lifecycle stage 2** — `confirmed` moves whenever the existing `audience:confirm` opt-in link is clicked (untouched by this plan, already wired to double opt-in); `engaged` moves are a later concern (out of scope here — see promise).
 
 ### Local artifacts
 
 - `data/lifecycles/newsletter.toml` — stages `subscribed`, `confirmed`, `engaged`. `one push` → `lifecycle:save`. (Auto-advance stays unavailable per the known `enter_when` limitation — stage 1 moves via `funnel:advance`'s internal `entity:tag` call, not automatically.)
-- No local file for the funnel or workflow — `funnel:create`/`funnel:update-step`/`funnel:publish` and `workflow:create`/`workflow:apply-diff` are one-time `one ask` calls (this repo has no TOML convention for funnels/workflows, only types and lifecycles per `apps/one/CLAUDE.md`'s `data/` table).
+- No local file for the funnel or workflow — `funnel:create`/`funnel:update-step`/`funnel:publish` and `workflow:create`/`workflow:apply-diff` are one-time `one ask` calls (this repo has no TOML convention for funnels/workflows, only types and lifecycles per this repo's `CLAUDE.md`).
 
 ### Package surface (`packages/plugin-newsletter/src/index.ts`)
 

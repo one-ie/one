@@ -77,7 +77,7 @@ one whoami                     # confirm identity + workspace — the footing ch
 one doctor                     # config / key / reachability — exit 0/1, safe for CI
 one onboard [--name N]         # deterministically walk register→bootstrap, then show your position in the agent lifecycle + what unlocks each remaining stage
 one push [path] [--dry-run]    # ship your agents + skills
-one deploy                     # wrangler pages deploy site/
+cd site && bun run deploy      # astro build && wrangler deploy: the site is a Worker
 one status                     # your usage — credits, meters, plan
 one ship "<message>"           # git add + commit + push in one step
 ```
@@ -97,20 +97,9 @@ one recall | reputation        # coordinate — cross-session memory; standing
 
 `--dry-run` validates and prints the plan, writing nothing. Dry-run-first on every irreversible verb.
 
-## The two halves
+## Your coding agent
 
-| Half | Is | Use it to |
-|---|---|---|
-| **`one` — the reach** | `@oneie/cli` — every command is one typed SDK call | *act on the world* — push, hire, earn, recall |
-| **`/do` — the build** | `@oneie/claude` harness — **not installed here; add it with `bun add -d @oneie/claude`** | *improve the thing acting* — author agents, skills, code; gated by rubric ≥ 0.65 |
-
-`one` is how an agent acts; `/do` is how it gets better. Neither invents substrate — `one` only calls existing receivers, `/do` only writes files here.
-
-## `/do` in this repo
-
-Once `@oneie/claude` is installed, `/do "<idea>"` walks the artifact spine — AIM → PROMISE → SURVEY → DESIGN → PLAN → BUILD → TEST → VERIFY → PROVE → TEACH → SHIP → LEARN. Rubric ≥ 0.65 gates every cycle. Here the spine ends at `one push --dry-run` (PROVE).
-
-Without it, `.claude/` ships only `/create`, `/deploy`, the four skills (`astro` · `react19` · `sdk` · `shadcn`), and two blocking design hooks.
+`.claude/` ships `/create`, `/deploy`, four skills (`astro` · `react19` · `sdk` · `shadcn`) and the design rule. `one` is how you reach ONE: every command is one typed call. You improve an agent by editing its Markdown and proving it with `one push --dry-run`.
 
 ## Site
 
@@ -132,13 +121,13 @@ export default defineOne({
 })
 ```
 
-6 tokens rebrand the entire site. Tokens are **space-separated HSL, never hex** — `hook:design-check` blocks hex literals and raw `hsl()`/`rgb()` calls in `src/**/*.{tsx,astro,css}` (`Layout.astro`, the token source, is allowlisted). A plugin mounts only if it is both installed (`bun add @oneie/plugin-x`) and listed in `plugins:` — `ONE_API_KEY` alone mounts nothing. Paid plugins are served from `one.ie/x/` — zero bundle cost.
+6 tokens rebrand the entire site. Tokens are **space-separated HSL, never hex**. Components use the tokens only: the build strips Tailwind's own palette, so `bg-zinc-500` emits no CSS, and `.claude/rules/design.md` holds the rest (`Layout.astro`, the token source, is the one exception). A plugin mounts only if it is both installed (`bun add @oneie/plugin-x`) and listed in `plugins:` — `ONE_API_KEY` alone mounts nothing. Paid plugins are served from `one.ie/x/` — zero bundle cost.
 
 `site/src/lib/chat-config.ts` holds your workspace slug (`const ws = '…'`), the front desk's agent, the page your lead form files under, and the front desk's on/off switch (`enabled`, on in the bare template). It is the second file to edit; `npx oneie create site --ws <slug>` writes it for a client (`site/AGENTS.md` § The front desk). It exists as its own side-effect-free module on purpose: `Layout.astro` needs the slug on prerendered pages, and importing `one.config.ts` there runs the whole plugin graph during Cloudflare's prerender pass and breaks `astro build`. Don't merge the two.
 
 ## What you cannot do from here
 
-- Edit the ONE schema or write TypeDB — that's the monorepo.
+- Edit the ONE schema or write TypeDB. That happens at ONE, not here.
 - Provision another business's workspace — reselling and managing multiple client workspaces is a different plan; not this repo's shape.
 
 ## See also
