@@ -1,15 +1,15 @@
 ---
 paths:
-  - "one.ie/web/**/*.tsx"
-  - "one.ie/web/**/*.astro"
-  - "one.ie/web/**/*.css"
+  - "site/src/**/*.tsx"
+  - "site/src/**/*.astro"
+  - "site/src/**/*.css"
 ---
 
 # Design System Rules
 
-Apply to `one.ie/web/**/*.tsx`, `one.ie/web/**/*.astro`, `one.ie/web/**/*.css`
+Apply to every `.tsx`, `.astro` and `.css` file under `site/src/`.
 
-The design system is **6 tokens**. Spec: [`design.md`](../../design.md). Showcase: `/design`.
+The design system is **6 tokens**. Set them in `site/one.config.ts`; see them at `/design`.
 The build itself enforces this — `--color-*: initial` in `Layout.astro` strips Tailwind's
 default palette so wrong colors emit no CSS. Don't fight the enforcement.
 
@@ -84,7 +84,7 @@ The `--color-{border,muted,ring}` CSS vars exist (defined in `Layout.astro`) but
 - ❌ Hex literals in JSX/CSS: `#fff`, `#0a0a0f`, `style={{ color: '#abc' }}`
 - ❌ Raw `hsl(...)` / `rgb(...)` outside `Layout.astro` (token source) and `design.astro` (showcase)
 - ❌ Adding a 7th token. Derive with alpha modifiers or `color-mix()`.
-- ❌ Mixing icon sets. Lucide only — via `<Icon>` / `<IconBadge>` (in `web/src/components/ui/`).
+- ❌ Mixing icon sets. Lucide only — via `<Icon>` / `<IconBadge>` (in `site/src/components/ui/`).
 - ❌ Inline SVG icons in React components. Import from `lucide-react` and wrap.
 - ❌ Unicode icon glyphs (☀ ☾ ▾ ✓ ✗). They render differently across OSes — use lucide.
 
@@ -128,7 +128,7 @@ One shape, three slots. Header and footer share the card surface; only the body 
 
 ### Icons
 
-One source: `lucide-react`. Two wrappers in `web/src/components/ui/`:
+One source: `lucide-react`. Two wrappers in `site/src/components/ui/`:
 
 ```tsx
 import { Send, Zap } from 'lucide-react'
@@ -171,12 +171,12 @@ The `color` prop remains as an escape hatch; new call sites should use `tone`.
 
 ### Theme presets (`src/lib/themes.ts`)
 
-12 curated presets, each picking all 6 tokens at once (3 brand tones + tinted
+Curated presets, each picking all 6 tokens at once (3 brand tones + tinted
 background/foreground) plus a **signature pattern** — a shape and a
 `patternTone` that always matches one of the theme's own brand tones (or
 `font` for the quietest ones), so a theme's texture never clashes with its
 palette. `themes.ts` is the single source for both the nav's quick-swatch row
-(`Layout.astro`, curated to the original 6 via each entry's `nav: true`) and
+(`Layout.astro`, only the entries with `nav: true`) and
 the full theme gallery on `/design` (`design.astro`, unfiltered). Add a
 theme by appending one `ThemeDef` entry — both surfaces pick it up.
 
@@ -264,18 +264,13 @@ Focus uses `--color-ring` border + 3px `ring/25` glow. Error uses `aria-invalid=
 
 ## Enforcement
 
-Three layers, all automatic:
-
-1. **Build-time kill** — `Layout.astro` declares `--color-*: initial` in `@theme`,
+1. **The build**: `Layout.astro` declares `--color-*: initial` in `@theme`,
    wiping Tailwind's default palette. `bg-zinc-950` produces no CSS.
-2. **PostToolUse hook** — `.claude/hooks/design-check.sh` greps every Write/Edit
-   to `one.ie/web/**/*.{tsx,astro,css}` for banned patterns. Exit 2 on violation feeds
-   the diff back to Claude as a tool error; the model self-corrects next turn.
-3. **This rule** — auto-loaded on the same files via `.claude/settings.json`,
-   so the constraints are in context before the first character is written.
+2. **This rule**: loads by its `paths:` whenever one of those files is open.
 
-The hook allowlists `Layout.astro` (token source) and `design.astro` (showcase).
-There is no opt-out for other files.
+Nothing else checks a file as you write it, so read it back for banned classes, hex
+colours and raw `hsl()` before you commit. `Layout.astro`, the token source, is the
+one exception.
 
 ---
 

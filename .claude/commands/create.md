@@ -1,19 +1,21 @@
 # /create
 
-Scaffold a new ONE site from this starter.
+Start a new ONE site from this starter.
 
 ```bash
-npm create one-app my-site
-cd my-site
-bun install
-bun run dev
+npx oneie create my-app
+cd my-app && bun install
+cd site && bun run dev        # http://localhost:4321, no key needed
 ```
 
-This clones the starter, installs the workspace packages, and starts Astro dev.
+Never `npm create one-app`: that package belongs to somebody else.
 
-## Customize
+For a client's site with the front desk wired to their workspace: `npx oneie create site <name> --ws <slug>`. For a shop and nothing else: `npx oneie create shop my-shop`.
 
-1. **Branding** — edit `one.config.ts brand.tokens` (the 6 colors). No hex in components.
-2. **Backend** — set `backend.baseUrl` + `ONE_API_KEY` in `.env`.
-3. **Plugins** — add `chat()`, `track()`, `auth()`, `backend()` to `one.config.ts plugins`.
-4. **Pages** — add `.astro` files in `src/pages/`.
+## Make it yours
+
+1. **Brand:** `brand.tokens` in `site/one.config.ts`, six colours, space-separated HSL. No hex in components.
+2. **Workspace:** `ws` in `site/src/lib/chat-config.ts`. The same file turns the front desk on or off.
+3. **Backend:** put `ONE_API_KEY` in `site/.dev.vars` (copy `site/.dev.vars.example`). Without it the site runs on its own.
+4. **Plugins:** add a plugin to `plugins` in `site/one.config.ts`. A key alone mounts nothing.
+5. **Pages:** add `.astro` files in `site/src/pages/`.

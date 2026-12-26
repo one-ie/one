@@ -76,7 +76,7 @@
   <tr>
     <td valign="top">
       <h3>🤖 Agents</h3>
-      An agent is one Markdown file: who it is, what it reads and what it listens for. Sixteen templates ship ready to copy, from a CEO down to a support desk.
+      An agent is one Markdown file: who it is, what it reads and what it listens for. A working set ships ready to copy, from a CEO down to a support desk.
     </td>
     <td valign="top">
       <h3>🛠️ Skills</h3>
@@ -163,7 +163,7 @@ The site is half of ONE. The other half is `ai/`: the agents that run your busin
 ai/
 ├── context.md        the ground truth every agent reads on every turn
 ├── agents/           who does the work         →  one .md per agent
-│   └── templates/    16 ready-made agents to copy
+│   └── templates/    ready-made agents to copy
 ├── skills/           what they know how to do  →  one folder + SKILL.md each
 ├── workflows/        how work flows            →  .md with a JSON graph
 └── tools/            what they connect to      →  one .toml per integration
@@ -193,7 +193,7 @@ You listen, you file beats, you speak the story back …
 
 The frontmatter says what the agent listens for (`subscribes`) and what it reads before it acts (`reads`). The body is its brief. Copy [`ai/agents/_example.md`](ai/agents/_example.md) to start one.
 
-**Sixteen templates** in [`ai/agents/templates/`](ai/agents/templates) give you a working org to copy and rename:
+**The templates** in [`ai/agents/templates/`](ai/agents/templates) give you a working org to copy and rename:
 
 ```
                         ceo
@@ -207,7 +207,7 @@ The frontmatter says what the agent listens for (`subscribes`) and what it reads
      └── ads
 ```
 
-There are also sales discovery, tier-1 support, code review, booking consultations, classroom sessions, a marketing strategist and a travel planner.
+There are also sales discovery, tier-1 support, code review, a marketing strategist and a travel planner, and two workflow outlines: booking consultations and classroom sessions.
 
 ### A skill is a folder
 
@@ -324,7 +324,7 @@ The repo is three folders and one idea:
 | **Auth** | Sign-in and sign-up pages, with Better Auth and D1 sessions that need no backend |
 | **Keys and wallets** | One key made on your device, with wallets on standard derivation paths |
 | **Payments** | Crypto payment links and Stripe card checkout, both wired and both off until you configure them |
-| **Agents** | Sixteen agent templates, five skills and a runnable workflow in `ai/` |
+| **Agents** | Agent templates, skills and a runnable workflow in `ai/` |
 | **AI-ready** | `.claude/`, `.mcp.json`, `CLAUDE.md` and `AGENTS.md`, so Claude Code knows the repo from the first prompt |
 
 <details>
@@ -491,11 +491,11 @@ one whoami                      # who this key is, which workspace
 one key new                     # mint a key on this machine, offline
 one wallet keygen               # wallet addresses from your machine, offline
 one push                        # compile ai/ + data/ and push to your workspace
-one deploy                      # deploy site/ to Cloudflare
+cd site && bun run deploy       # deploy the site to Cloudflare Workers
 ```
 
 <details>
-<summary><strong>The rest of the CLI</strong> (from <code>oneie --help</code>, 5.7.0)</summary>
+<summary><strong>The rest of the CLI</strong> (from <code>oneie --help</code>)</summary>
 
 ```bash
 # start

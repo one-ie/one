@@ -27,7 +27,7 @@ from. Keep it true, because agents repeat its errors.
   they own, an agent that knows their business, and a way to take money.
   That includes crypto into their own wallet, with nobody holding it in between.
 - **Licence:** the ONE License v1.0. Use it, change it, sell with it, but keep
-  the ONE brand, logo and link. `shop/` is MIT.
+  the ONE brand, logo and link. `shop/` is under the same licence.
 
 ## The path every visitor walks
 
@@ -75,6 +75,6 @@ one, escalate to a human. Don't pretend one exists.
 ## Signal conventions
 
 - Moving a contact: `entity:tag(id, remove:[old_tag], add:[new_tag])`
-- Escalating to a human: `human:ask(assignee, prompt)`
-- Posting to a contact thread: `space:post(group, content)`
+- Escalating to a person: give them a task, `tasks:create` with `title`, `notes` and `assignee`. Inside a workflow, use a `human` step
+- Posting to a Space: `space:post(space, content)`
 - Reporting completion: `mark(outcome)` after every completed path, closed sale or resolved question

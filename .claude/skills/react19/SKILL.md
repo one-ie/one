@@ -3,39 +3,26 @@ name: react19
 description: React 19 conventions in ONE sites — client islands, @oneie/react hooks, no useEffect for ONE data. Invoke when editing .tsx components.
 ---
 
-# React 19 in ONE sites
+# React 19 in this site
 
 ## Islands, not pages
 
-React components are **islands**. A `.tsx` only runs in the browser when an `.astro` mounts it with a directive:
+A `.tsx` runs in the browser only when an `.astro` file mounts it with a directive:
 
 ```astro
-<Counter client:load />     <!-- hydrate immediately -->
-<Chart client:visible />    <!-- hydrate when scrolled into view -->
+<Counter client:load />     <!-- starts at once -->
+<Chart client:visible />    <!-- starts when it scrolls into view -->
 ```
 
-A `.tsx` with no `client:*` directive renders to static HTML — no interactivity.
+With no `client:*` directive it renders to plain HTML and nothing on it can be pressed.
 
-## Use @oneie/react hooks for ONE data
+## Where the data comes from
 
-```tsx
-import { useSignal, useMark } from '@oneie/react'
+- **ONE data:** read it on the server with `one()` (skill `sdk`), in the `.astro` page or an API route, and pass it to the island as props. Don't `fetch` it in a `useEffect`.
+- **An app with signed-in people and live records:** `bun add @oneie/react`, then `useRecords` and `useSaveRecord` inside `OneProvider`. It is not installed here; its README shows the sign-in.
 
-function Likes({ pathId }: { pathId: string }) {
-  const strength = useSignal(pathId, 'strength')
-  const mark = useMark(pathId)
-  return <button onClick={() => mark()}>{strength} ♥</button>
-}
-```
+## React 19
 
-Do **not** `useEffect(() => fetch(...))` for ONE data — the hooks own subscription + the closed loop (`mark`/`warn`).
-
-## React 19 specifics
-
-- Use Actions / `use()` / transitions for async UI; avoid manual loading-state `useState` ladders.
-- Props named `children` are reserved slot content — never use `children` as a data prop on a `client:only` island (it silently renders nothing).
-
-## Don't
-
-- Don't fetch ONE data in `useEffect` — use `@oneie/react` hooks.
-- Don't ship a `.tsx` expecting interactivity without a `client:*` directive.
+- Use Actions, `use()` and transitions for waiting states instead of a row of `useState` flags.
+- `children` is slot content. Never use it as a data prop on a `client:only` island: it renders nothing and says nothing.
+- Every press calls `emitClick` first (`.claude/rules/ui.md`).

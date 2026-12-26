@@ -3,42 +3,27 @@ name: astro
 description: Astro 7 conventions for ONE sites — plugin wiring via one.config.ts, OneChat/OneTrack placement, Cloudflare SSR. Invoke when editing .astro files or astro.config.mjs.
 ---
 
-# Astro in ONE sites
+# Astro in this site
 
-## Config is the control surface
+Astro 7 on Cloudflare Workers. Everything below lives in `site/`.
 
-All ONE wiring lives in `one.config.ts` via `defineOne({ backend, brand, plugins })`. `astro.config.mjs` imports it as an integration:
+## Config
 
-```js
-import oneIntegration from './one.config.ts'
-export default defineConfig({ integrations: [react(), oneIntegration] })
-```
+`one.config.ts` is the control surface: the brand tokens and which plugins mount, through `defineOne({ backend, brand, plugins })`. `astro.config.mjs` loads it as an integration. Add a capability by installing a plugin and adding it to `plugins: []`, not by writing it by hand.
 
-Add a capability by adding a plugin factory to `plugins: []`, not by writing bespoke code.
+`src/lib/chat-config.ts` holds the workspace, the agent and the on/off switch. Keep the two files apart: `Layout.astro` runs while pages are prerendered, and importing `one.config.ts` there breaks `astro build`.
 
-## OneChat / OneTrack placement
+## Chat and tracking
 
-The served chat/track scripts mount once, in the layout:
+`Layout.astro` mounts both, once: the chat tag from `embedAttrs(chatConfig)` and `<OneTrack ws={chatConfig.ws} />`. A page never mounts them again. They load from one.ie at runtime, so the site bundles neither.
 
-```astro
----
-import { OneChat } from '@oneie/plugin-chat'
-import { OneTrack } from '@oneie/plugin-track'
----
-<Layout title="Home">
-  <OneTrack ws="your-workspace" slot="head" />
-  <slot />
-  <OneChat agent="your-agent" slot="footer" />
-</Layout>
-```
+## Pages and routes
 
-These emit `<script async src="https://one.ie/...">` tags — the engine is served, never bundled.
-
-## SSR on Cloudflare
-
-`output: 'server'` + the `@astrojs/cloudflare` adapter. API routes (`src/pages/api/*.ts`) return a `Response`. Read ONE data via `oneClient()` (see the `sdk` skill).
+- `output` is `server`, so a page answers per request unless it says `export const prerender = true`. Prerender every page whose words do not change per visitor: it is free and fast.
+- An API route is a file in `src/pages/api/` that returns a `Response`. For ONE data use `one()` (skill `sdk`).
+- Give every page a title, a description and one H1. The build checks those, the internal links and the image alt text.
 
 ## Don't
 
-- Don't add ONE imports to `src/components/ui/` (shadcn primitives stay pure).
-- Don't bundle chat/track engine source — use the plugin components.
+- Don't import ONE in `src/components/ui/`. shadcn primitives stay pure.
+- Don't copy the chat or tracking source in here.
