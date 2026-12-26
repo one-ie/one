@@ -1,6 +1,6 @@
 ---
 paths:
-  - "**/*.tsx"
+  - "site/src/**/*.tsx"
 ---
 
 # React 19 Rules
@@ -111,26 +111,10 @@ export default function AgentCard() { ... }
 
 ---
 
-## With Substrate
+## Data from ONE
 
-```tsx
-import { createWorld } from '@/lib/pheromone'
-
-export function SwarmView() {
-  const [net] = useState(() => createWorld())
-  const [highways, setHighways] = useState([])
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      net.fade(0.1)
-      setHighways(net.highways(undefined, 10))
-    }, 1000)
-    return () => clearInterval(interval)
-  }, [net])
-
-  return <Graph edges={highways} />
-}
-```
+Read it on the server with `one()` from `@/lib/one`, in the `.astro` page or an API route, and pass it to the
+component as props. Never call ONE from the browser: the key is a secret.
 
 ---
 

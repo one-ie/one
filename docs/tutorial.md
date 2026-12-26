@@ -257,6 +257,14 @@ bun run deploy
 That is `astro build && wrangler deploy`. You need a Cloudflare account and
 `wrangler` logged in; everything before this step did not.
 
+Before the first deploy only:
+
+1. In `site/wrangler.toml`, replace the two `change-me` ids with your own KV
+   namespace and D1 database.
+2. `bunx wrangler d1 migrations apply web --remote` makes the sign-in tables.
+3. `bunx wrangler secret put BETTER_AUTH_SECRET` signs sessions. Sign-in answers
+   503 until it is set.
+
 CI runs the same gate on every push and pull request: build, typecheck, and then
 a second build with `ONE_API_KEY=""` to prove the site still works standalone.
 

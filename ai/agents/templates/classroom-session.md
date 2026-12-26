@@ -34,9 +34,9 @@ Delivers a live course session: a checkout (course purchase or enrolment) trigge
 5. **delay** — 15 minutes before `scheduledAt`
    - Suspends until 15 minutes before the session
 
-6. **tool** — `human:notify` (reminder)
+6. **tool** — `message:send` (reminder)
    - Sends a session reminder
-   - Input: `{ actorId, message: "Your class starts in 15 minutes.", channel: "email", data: { roomUrl: goUrl } }`
+   - Input: `{ workspace, channel: "email", to, subject: "Your class starts in 15 minutes", body: "[Join the classroom]({goUrl})" }`
 
 7. **human** — session in progress (suspend)
    - Suspends until `session.close.success` from HMS webhook resumes this step

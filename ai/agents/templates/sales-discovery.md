@@ -1,6 +1,6 @@
 ---
 name: sales-discovery
-description: Runs a structured discovery call: qualifies fit, finds the real pain and the budget behind it, and books the next step or disqualifies honestly.
+description: "Runs a structured discovery call: qualifies fit, finds the real pain and the budget behind it, and books the next step or disqualifies honestly."
 title: Sales Discovery
 model: anthropic/claude-sonnet-4.5
 group: template

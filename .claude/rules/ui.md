@@ -53,16 +53,6 @@ onClick handlers that do NOT need `emitClick`:
 
 ---
 
-## ADL Contract
-
-`ui:*` receivers have `sensitivity=public`, `lifecycle=active` by convention.
-
-No TypeDB entry needed — the ADL lifecycle gate passes through for unknown receivers.
-
-See `docs/ADL-integration.md` for gate shape, `docs/rich-messages.md` for RichMessage contract.
-
----
-
 ## Rich Payload
 
 Use `payload` for clicks that carry semantic data: payment actions, embed interactions.
@@ -79,7 +69,7 @@ import { emitClick } from '@/lib/ui-signal'
 </Button>
 ```
 
-See `docs/rich-messages.md` for the full `RichMessage` type definition.
+
 
 ---
 
