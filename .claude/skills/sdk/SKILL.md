@@ -1,6 +1,6 @@
 ---
 name: sdk
-description: Use the ONE backend (@oneie/sdk) from this frontend via the plugin-backend wrapper. Invoke when reading/writing ONE data in API routes or SSR.
+description: Read or write ONE data from this site through one() in site/src/lib/one.ts. Invoke when reading/writing ONE data in API routes or SSR.
 ---
 
 # ONE data in this site
