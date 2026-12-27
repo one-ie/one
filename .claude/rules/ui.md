@@ -33,14 +33,8 @@ Receiver naming: `ui:<surface>:<action>` where surface is the component or page 
 |---------|---------|---------|
 | `chat` | copy, stop, claim, send, retry | `ui:chat:copy`, `ui:chat:stop` |
 | `settings` | close, save, reset | `ui:settings:close`, `ui:settings:save` |
-| `memory` | reveal, forget, expand | `ui:memory:reveal`, `ui:memory:forget` |
-| `demo` | run, reset, next | `ui:demo:run`, `ui:demo:reset` |
-| `in:space` / `in:view` | the inbox axes — select, open | `ui:in:space:select`, `ui:in:view:open` |
-| `switcher` | group switching | `ui:switcher:open`, `ui:switcher:select` |
-| `members` | add, remove, delegate | `ui:members:add`, `ui:members:delegate` |
 
-Format: `ui:<surface>:<action>` — all lowercase, colon-delimited. A surface may
-nest (`in:space`), but the action is always the last segment.
+Format: `ui:<surface>:<action>` — all lowercase, colon-delimited. The action is always the last segment.
 
 ---
 
@@ -50,16 +44,6 @@ onClick handlers that do NOT need `emitClick`:
 
 - **Purely visual toggles** with no semantic meaning (accordion open/close, tooltip show/hide)
 - **Internal navigation** that calls `router.push` — the route change is the signal
-
----
-
-## ADL Contract
-
-`ui:*` receivers have `sensitivity=public`, `lifecycle=active` by convention.
-
-No TypeDB entry needed — the ADL lifecycle gate passes through for unknown receivers.
-
-See `docs/ADL-integration.md` for gate shape, `docs/rich-messages.md` for RichMessage contract.
 
 ---
 
@@ -78,8 +62,6 @@ import { emitClick } from '@/lib/ui-signal'
   Claim
 </Button>
 ```
-
-See `docs/rich-messages.md` for the full `RichMessage` type definition.
 
 ---
 

@@ -29,9 +29,9 @@ A full sales or service consultation flow: booking confirmation triggers room cr
 4. **delay** — 15 minutes before `scheduledAt`
    - Suspends the run until 15 minutes before the call
 
-5. **tool** — `human:notify` (reminder)
-   - Sends a reminder to both host and guest
-   - Input: `{ actorId, message: "Your video consultation starts in 15 minutes.", channel: "email" }`
+5. **tool** — `message:send` (reminder)
+   - Sends a reminder twice: `{hostJoinUrl}` to the host, `{guestJoinUrl}` to the guest
+   - Input: `{ workspace, channel: "email", to, subject: "Your consultation starts in 15 minutes", body: "[Join the call]({joinUrl})" }`
 
 6. **human** — call in progress (suspend)
    - Suspends until the call ends (HMS webhook fires `session.close.success` → `video:session-ended` signal resumes this step)

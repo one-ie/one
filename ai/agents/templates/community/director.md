@@ -1,6 +1,6 @@
 ---
 name: community-director
-description: Owns how the community feels: sets the tone, watches sentiment, and decides what gets escalated to the CEO.
+description: "Owns how the community feels: sets the tone, watches sentiment, and decides what gets escalated to the CEO."
 model: anthropic/claude-sonnet-4.5
 channels:
   - slack
